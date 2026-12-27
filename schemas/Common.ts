@@ -52,5 +52,19 @@ export default defineType({
       type: 'image',
       options: {hotspot: true},
     }),
+    defineField({
+      name: 'mobileCountryCodes',
+      title: 'Countries where a mobile number is required',
+      description:
+        'Dial codes such as +91. Players in these countries need a mobile number; everyone else uses email. Empty means India only.',
+      type: 'array',
+      of: [{type: 'string'}],
+      validation: (rule) =>
+        rule.unique().custom((codes) =>
+          (codes ?? []).every((code) => /^\+[1-9]\d{0,3}$/.test(String(code)))
+            ? true
+            : 'Write each code with a plus sign, for example +91',
+        ),
+    }),
   ],
 })
